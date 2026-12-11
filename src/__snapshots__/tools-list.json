@@ -1,0 +1,2302 @@
+{
+  "tools": [
+    {
+      "name": "ping",
+      "title": "Ping",
+      "description": "Checks connection to the MCP server. Returns status, version, timestamp and source state warnings.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tokens_list_component_vars",
+      "title": "List Component Tokens",
+      "description": "Lists the CSS custom properties (--bsi-) you can override in your own CSS to customize a Bootstrap Italia component, each with a semantic description, resolution chain (resolvedVia), and concrete resolved value (e.g. var(--bsi-spacing-m) → 24px). These --bsi- variables are always safe to override at runtime; the central Design Tokens they resolve through (--it-/$it-, visible in resolvedVia) are not meant to be overridden per-project, override the --bsi- variable itself instead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string",
+            "description": "Component name or slug (e.g. \"accordion\", \"Alert\")"
+          }
+        },
+        "required": [
+          "component"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string"
+          },
+          "total": {
+            "type": "number"
+          },
+          "tokens": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "valueType": {
+                  "type": "string",
+                  "enum": [
+                    "token-reference",
+                    "scss-expression",
+                    "literal",
+                    "composite"
+                  ]
+                },
+                "valueResolved": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "resolvedVia": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "sourceName": {
+                        "type": "string"
+                      },
+                      "form": {
+                        "type": "string",
+                        "enum": [
+                          "css-custom-property",
+                          "sass-variable"
+                        ]
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "bsi-component",
+                          "bsi-global",
+                          "dti"
+                        ]
+                      },
+                      "overridable": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "sourceName",
+                      "form",
+                      "role",
+                      "overridable"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "valueResolvedNote": {
+                  "type": "string"
+                },
+                "composedOf": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "ref": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "resolvedVia": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/properties/tokens/items/properties/resolvedVia/items"
+                        }
+                      }
+                    },
+                    "required": [
+                      "ref",
+                      "name",
+                      "value",
+                      "resolvedVia"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "declaredTimes": {
+                  "type": "number"
+                },
+                "ambiguousValues": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "valueResolved": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "resolvedVia": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/properties/tokens/items/properties/resolvedVia/items"
+                        }
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "description",
+                      "valueResolved",
+                      "resolvedVia"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "name",
+                "value",
+                "valueType",
+                "valueResolved",
+                "resolvedVia",
+                "description"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "tokenReference": {
+                "type": "number"
+              },
+              "literal": {
+                "type": "number"
+              },
+              "scssExpression": {
+                "type": "number"
+              },
+              "composite": {
+                "type": "number"
+              },
+              "ambiguous": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "tokenReference",
+              "literal",
+              "scssExpression",
+              "composite",
+              "ambiguous"
+            ],
+            "additionalProperties": false
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "dataFetchedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceUrls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "stability": {
+                "type": "string",
+                "enum": [
+                  "beta",
+                  "stable"
+                ]
+              },
+              "versions": {
+                "type": "object",
+                "properties": {
+                  "designSystem": {
+                    "type": "string"
+                  },
+                  "bootstrapItalia": {
+                    "type": "string"
+                  },
+                  "devKitItalia": {
+                    "type": "string"
+                  },
+                  "designTokensItalia": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "designSystem",
+                  "bootstrapItalia",
+                  "devKitItalia",
+                  "designTokensItalia"
+                ],
+                "additionalProperties": false
+              },
+              "designersUrl": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "dataFetchedAt",
+              "sourceUrls",
+              "warnings",
+              "stability",
+              "note"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "component",
+          "total",
+          "tokens",
+          "summary",
+          "meta"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "tokens_list_globals",
+      "title": "List Global Tokens",
+      "description": "Lists the global design tokens of the Design System that Bootstrap Italia actually uses. Each entry pairs the central Design Token (--it-*/$it-*, not overridable per-project) with the corresponding global --bsi-* CSS custom property (project-overridable), plus its resolved value. Without arguments returns all global tokens; pass match to filter (e.g. \"spacing\", \"color\"). Only tokens bridged into BSI are listed. For per-component variables use tokens_list_component_vars.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "match": {
+            "type": "string",
+            "description": "Substring filter on token/variable name (e.g. \"spacing\", \"blue\"). Not a semantic category — matches literal text in the name only. Omit to list all."
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "tokens_resolve",
+      "title": "Resolve Token",
+      "description": "Resolves any --bsi-, --it-, or $it- variable to its concrete value, following the full chain to a literal (e.g. --bsi-accordion-body-padding-x → --bsi-spacing-m → $it-spacing-m → $it-spacing-6x → 24px). Each hop in resolvedVia carries role and overridable: --bsi- hops (role bsi-component/bsi-global) are safe to override in project CSS at runtime; $it-/--it- hops (role dti) are central Design Tokens defined upstream, do not suggest overriding them directly; override the --bsi-* variable that consumes them instead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "variable": {
+            "type": "string",
+            "description": "Token name in any form: --bsi-*, --it-*, or $it-*"
+          }
+        },
+        "required": [
+          "variable"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "string"
+          },
+          "normalizedName": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resolvedVia": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "sourceName": {
+                  "type": "string"
+                },
+                "form": {
+                  "type": "string",
+                  "enum": [
+                    "css-custom-property",
+                    "sass-variable"
+                  ]
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "bsi-component",
+                    "bsi-global",
+                    "dti"
+                  ]
+                },
+                "overridable": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "sourceName",
+                "form",
+                "role",
+                "overridable"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "ambiguousValues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "component": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "component",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "composedOf": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ref": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "resolvedVia": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/properties/resolvedVia/items"
+                  }
+                }
+              },
+              "required": [
+                "ref",
+                "name",
+                "value",
+                "resolvedVia"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "dataFetchedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceUrls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "stability": {
+                "type": "string",
+                "enum": [
+                  "beta",
+                  "stable"
+                ]
+              },
+              "versions": {
+                "type": "object",
+                "properties": {
+                  "designSystem": {
+                    "type": "string"
+                  },
+                  "bootstrapItalia": {
+                    "type": "string"
+                  },
+                  "devKitItalia": {
+                    "type": "string"
+                  },
+                  "designTokensItalia": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "designSystem",
+                  "bootstrapItalia",
+                  "devKitItalia",
+                  "designTokensItalia"
+                ],
+                "additionalProperties": false
+              },
+              "designersUrl": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "dataFetchedAt",
+              "sourceUrls",
+              "warnings",
+              "stability"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "input",
+          "normalizedName",
+          "value",
+          "resolvedVia",
+          "meta"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "tokens_find_components",
+      "title": "Find Components By Token",
+      "description": "Returns the Bootstrap Italia components impacted by a given design variable, including indirect impact via the resolution chain. Accepts --bsi-* (direct usage) or --it-*/$it-* (impact traced through the chain). Useful for theming: identifies what changes if you override a variable. Note: component reflects BSI's own internal grouping keys in custom_properties.json (e.g. \"navbar\", \"tab\"), not always the same as the canonical component name from dsi_list_components — some BSI groupings aren't tracked as standalone components.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "variable": {
+            "type": "string",
+            "description": "Token name in any form: --bsi-*, --it-*, or $it-*"
+          }
+        },
+        "required": [
+          "variable"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "total": {
+            "type": "number"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "component": {
+                  "type": "string"
+                },
+                "token": {
+                  "type": "string"
+                },
+                "resolvedVia": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "sourceName": {
+                        "type": "string"
+                      },
+                      "form": {
+                        "type": "string",
+                        "enum": [
+                          "css-custom-property",
+                          "sass-variable"
+                        ]
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "bsi-component",
+                          "bsi-global",
+                          "dti"
+                        ]
+                      },
+                      "overridable": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "sourceName",
+                      "form",
+                      "role",
+                      "overridable"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "valueResolved": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "composedOf": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "ref": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "resolvedVia": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/properties/results/items/properties/resolvedVia/items"
+                        }
+                      }
+                    },
+                    "required": [
+                      "ref",
+                      "name",
+                      "value",
+                      "resolvedVia"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "component",
+                "token",
+                "resolvedVia",
+                "valueResolved"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "dataFetchedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceUrls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "stability": {
+                "type": "string",
+                "enum": [
+                  "beta",
+                  "stable"
+                ]
+              },
+              "versions": {
+                "type": "object",
+                "properties": {
+                  "designSystem": {
+                    "type": "string"
+                  },
+                  "bootstrapItalia": {
+                    "type": "string"
+                  },
+                  "devKitItalia": {
+                    "type": "string"
+                  },
+                  "designTokensItalia": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "designSystem",
+                  "bootstrapItalia",
+                  "devKitItalia",
+                  "designTokensItalia"
+                ],
+                "additionalProperties": false
+              },
+              "designersUrl": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "dataFetchedAt",
+              "sourceUrls",
+              "warnings",
+              "stability"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "query",
+          "total",
+          "results",
+          "meta"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "tokens_search",
+      "title": "Search Tokens",
+      "description": "Search for a Design Tokens Italia or BSI token by substring match. Searches all BSI CSS custom properties (--bsi-*) and global Design Tokens Italia tokens (--it-*), matching against variable name, description text, and value (raw for BSI, resolved for DTI). Examples: 'primary', 'spacing-m', 'blue-40', 'radius'. Note: substring match only, not semantic — queries like 'primary color' (a phrase, not a substring present anywhere) return no results.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search term (e.g. \"spacing\", \"border-radius\", \"padding\")"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "docs_get_component_guide",
+      "title": "Get Component Guide",
+      "description": "Returns usage guidelines for a component from Designers Italia website: when to use it (whenToUse, includes recommended alternatives where Designers Italia lists them), how to use it (howToUse), accessibility notes, library status (Bootstrap Italia, Dev Kit Italia) and, when available, the Dev Kit Storybook entry (tags, markup URL). Flags devKitUrlMismatch in warnings when the Dev Kit doc URL in components-status.json diverges from the live Storybook entry.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string",
+            "description": "Component name or slug (e.g. \"accordion\", \"Alert\")"
+          }
+        },
+        "required": [
+          "component"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "libraryStatus": {
+                    "type": "object",
+                    "properties": {
+                      "bootstrapItalia": {
+                        "type": "string",
+                        "enum": [
+                          "PRONTO",
+                          "DA RIVEDERE A11Y",
+                          "DA RIVEDERE",
+                          "IN REVIEW",
+                          "DA COMPLETARE VARIANTI",
+                          "NON PRESENTE",
+                          "DA FARE",
+                          "N/D"
+                        ]
+                      },
+                      "uiKitItalia": {
+                        "$ref": "#/properties/status/anyOf/0/properties/libraryStatus/properties/bootstrapItalia"
+                      },
+                      "devKitItalia": {
+                        "$ref": "#/properties/status/anyOf/0/properties/libraryStatus/properties/bootstrapItalia"
+                      }
+                    },
+                    "required": [
+                      "bootstrapItalia",
+                      "uiKitItalia",
+                      "devKitItalia"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "accessibility": {
+                    "type": "object",
+                    "properties": {
+                      "visivamenteAccessibile": {
+                        "$ref": "#/properties/status/anyOf/0/properties/libraryStatus/properties/bootstrapItalia"
+                      },
+                      "amichevoleConLettoriDiSchermo": {
+                        "$ref": "#/properties/status/anyOf/0/properties/libraryStatus/properties/bootstrapItalia"
+                      },
+                      "navigabile": {
+                        "$ref": "#/properties/status/anyOf/0/properties/libraryStatus/properties/bootstrapItalia"
+                      },
+                      "comprensibile": {
+                        "$ref": "#/properties/status/anyOf/0/properties/libraryStatus/properties/bootstrapItalia"
+                      },
+                      "checkCompleted": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "visivamenteAccessibile",
+                      "amichevoleConLettoriDiSchermo",
+                      "navigabile",
+                      "comprensibile",
+                      "checkCompleted"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "knownIssueUrls": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "libraryStatus",
+                  "accessibility",
+                  "notes",
+                  "knownIssueUrls"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "guidelines": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "whenToUse": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "howToUse": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "whenToUse",
+                  "howToUse"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "devKit": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "slug": {
+                    "type": "string"
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "storybookUrl": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "slug",
+                  "tags",
+                  "storybookUrl"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sourceUrls": {
+            "type": "object",
+            "properties": {
+              "designersItalia": {
+                "type": "string"
+              },
+              "bsiDoc": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "figma": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "devKitDoc": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "designersItalia",
+              "bsiDoc",
+              "figma",
+              "devKitDoc"
+            ],
+            "additionalProperties": false
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "dataFetchedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceUrls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "stability": {
+                "type": "string",
+                "enum": [
+                  "beta",
+                  "stable"
+                ]
+              },
+              "versions": {
+                "type": "object",
+                "properties": {
+                  "designSystem": {
+                    "type": "string"
+                  },
+                  "bootstrapItalia": {
+                    "type": "string"
+                  },
+                  "devKitItalia": {
+                    "type": "string"
+                  },
+                  "designTokensItalia": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "designSystem",
+                  "bootstrapItalia",
+                  "devKitItalia",
+                  "designTokensItalia"
+                ],
+                "additionalProperties": false
+              },
+              "designersUrl": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "dataFetchedAt",
+              "sourceUrls",
+              "warnings",
+              "stability"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "name",
+          "slug",
+          "description",
+          "categories",
+          "status",
+          "guidelines",
+          "devKit",
+          "sourceUrls",
+          "meta"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "github_get_component_issues",
+      "title": "Get Component Issues",
+      "description": "Returns open GitHub issues for a component across the 4 Design System .italia repositories: bootstrap-italia, design-ui-kit, dev-kit-italia, design-tokens-italia. Also includes known issues already present in components_status.json.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string",
+            "description": "Component name or slug (e.g. \"accordion\", \"Alert\")"
+          }
+        },
+        "required": [
+          "component"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "issues": {
+            "type": "object",
+            "properties": {
+              "live": {
+                "type": "object",
+                "properties": {
+                  "total": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "results": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string"
+                        },
+                        "repo": {
+                          "type": "string"
+                        },
+                        "state": {
+                          "type": "string",
+                          "enum": [
+                            "open",
+                            "closed"
+                          ]
+                        },
+                        "createdAt": {
+                          "type": "string"
+                        },
+                        "labels": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "title",
+                        "url",
+                        "repo",
+                        "state",
+                        "createdAt",
+                        "labels"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "total",
+                  "results"
+                ],
+                "additionalProperties": false
+              },
+              "known": {
+                "type": "object",
+                "properties": {
+                  "total": {
+                    "type": "number"
+                  },
+                  "urls": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "total",
+                  "urls",
+                  "note"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "live",
+              "known"
+            ],
+            "additionalProperties": false
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "dataFetchedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceUrls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "stability": {
+                "type": "string",
+                "enum": [
+                  "beta",
+                  "stable"
+                ]
+              },
+              "versions": {
+                "type": "object",
+                "properties": {
+                  "designSystem": {
+                    "type": "string"
+                  },
+                  "bootstrapItalia": {
+                    "type": "string"
+                  },
+                  "devKitItalia": {
+                    "type": "string"
+                  },
+                  "designTokensItalia": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "designSystem",
+                  "bootstrapItalia",
+                  "devKitItalia",
+                  "designTokensItalia"
+                ],
+                "additionalProperties": false
+              },
+              "designersUrl": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "dataFetchedAt",
+              "sourceUrls",
+              "warnings",
+              "stability"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "component",
+          "name",
+          "issues",
+          "meta"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "github_get_project_repo_links",
+      "title": "Get Project Repo Links",
+      "description": "Returns links to open issues for each Design System .italia repository. Does not include live GitHub Projects v2 board card data (not integrated). Use github_get_component_issues for component-specific issues.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "board": {
+            "type": "object",
+            "properties": {
+              "repos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "repo": {
+                      "type": "string"
+                    },
+                    "openIssuesUrl": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "repo",
+                    "openIssuesUrl"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "repos",
+              "note"
+            ],
+            "additionalProperties": false
+          },
+          "projectBoard": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "url",
+              "note"
+            ],
+            "additionalProperties": false
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "dataFetchedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceUrls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "stability": {
+                "type": "string",
+                "enum": [
+                  "beta",
+                  "stable"
+                ]
+              },
+              "versions": {
+                "type": "object",
+                "properties": {
+                  "designSystem": {
+                    "type": "string"
+                  },
+                  "bootstrapItalia": {
+                    "type": "string"
+                  },
+                  "devKitItalia": {
+                    "type": "string"
+                  },
+                  "designTokensItalia": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "designSystem",
+                  "bootstrapItalia",
+                  "devKitItalia",
+                  "designTokensItalia"
+                ],
+                "additionalProperties": false
+              },
+              "designersUrl": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "dataFetchedAt",
+              "sourceUrls",
+              "warnings",
+              "stability"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "board",
+          "projectBoard",
+          "meta"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "bsi_list_component_variants",
+      "title": "List Component Variants",
+      "description": "Lists all available variant names for a Bootstrap Italia component. Returns names only — no markup. Use bsi_get_component_markup to fetch a specific variant.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string",
+            "description": "Component name or slug (e.g. \"accordion\", \"Accordion\")"
+          }
+        },
+        "required": [
+          "component"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string"
+          },
+          "total": {
+            "type": "number"
+          },
+          "variantsAvailable": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "dataFetchedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceUrls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "stability": {
+                "type": "string",
+                "enum": [
+                  "beta",
+                  "stable"
+                ]
+              },
+              "versions": {
+                "type": "object",
+                "properties": {
+                  "designSystem": {
+                    "type": "string"
+                  },
+                  "bootstrapItalia": {
+                    "type": "string"
+                  },
+                  "devKitItalia": {
+                    "type": "string"
+                  },
+                  "designTokensItalia": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "designSystem",
+                  "bootstrapItalia",
+                  "devKitItalia",
+                  "designTokensItalia"
+                ],
+                "additionalProperties": false
+              },
+              "designersUrl": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "dataFetchedAt",
+              "sourceUrls",
+              "warnings",
+              "stability"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "component",
+          "total",
+          "variantsAvailable",
+          "meta"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "bsi_get_component_markup",
+      "title": "Get Component Markup",
+      "description": "Returns the HTML markup for one specific variant of a Bootstrap Italia component. If variant is omitted returns the default (first) variant. Use bsi_list_component_variants to discover available names.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string",
+            "description": "Component name or slug (e.g. \"accordion\", \"card\")"
+          },
+          "variant": {
+            "type": "string",
+            "description": "Variant name (e.g. \"Base\", \"Tabella base\"). Omit for the default (first) variant."
+          }
+        },
+        "required": [
+          "component"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string"
+          },
+          "variant": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "result": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "html": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "html"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "dataFetchedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceUrls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "stability": {
+                "type": "string",
+                "enum": [
+                  "beta",
+                  "stable"
+                ]
+              },
+              "versions": {
+                "type": "object",
+                "properties": {
+                  "designSystem": {
+                    "type": "string"
+                  },
+                  "bootstrapItalia": {
+                    "type": "string"
+                  },
+                  "devKitItalia": {
+                    "type": "string"
+                  },
+                  "designTokensItalia": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "designSystem",
+                  "bootstrapItalia",
+                  "devKitItalia",
+                  "designTokensItalia"
+                ],
+                "additionalProperties": false
+              },
+              "designersUrl": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "dataFetchedAt",
+              "sourceUrls",
+              "warnings",
+              "stability"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "component",
+          "variant",
+          "result",
+          "meta"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "devkit_list_component_variants",
+      "title": "List Dev Kit Component Variants",
+      "description": "Lists all available variant names for a Dev Kit Italia web component. Returns names only. Use devkit_get_component_markup to fetch a specific variant.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string",
+            "description": "Component name or slug (e.g. \"accordion\", \"icon\")"
+          }
+        },
+        "required": [
+          "component"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string"
+          },
+          "total": {
+            "type": "number"
+          },
+          "variantsAvailable": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "dataFetchedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceUrls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "stability": {
+                "type": "string",
+                "enum": [
+                  "beta",
+                  "stable"
+                ]
+              },
+              "versions": {
+                "type": "object",
+                "properties": {
+                  "designSystem": {
+                    "type": "string"
+                  },
+                  "bootstrapItalia": {
+                    "type": "string"
+                  },
+                  "devKitItalia": {
+                    "type": "string"
+                  },
+                  "designTokensItalia": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "designSystem",
+                  "bootstrapItalia",
+                  "devKitItalia",
+                  "designTokensItalia"
+                ],
+                "additionalProperties": false
+              },
+              "designersUrl": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "dataFetchedAt",
+              "sourceUrls",
+              "warnings",
+              "stability"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "component",
+          "total",
+          "variantsAvailable",
+          "meta"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "devkit_get_component_markup",
+      "title": "Get Dev Kit Component Markup",
+      "description": "Returns the HTML markup for one specific variant of a Dev Kit Italia web component. Markup extracted from Storybook via CI snapshot. If variant is omitted returns the default (first) variant.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string",
+            "description": "Component name or slug (e.g. \"accordion\", \"icon\")"
+          },
+          "variant": {
+            "type": "string",
+            "description": "Variant name. Omit for the default (first) variant."
+          }
+        },
+        "required": [
+          "component"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string"
+          },
+          "variant": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "result": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "html": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "html"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "dataFetchedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceUrls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "stability": {
+                "type": "string",
+                "enum": [
+                  "beta",
+                  "stable"
+                ]
+              },
+              "versions": {
+                "type": "object",
+                "properties": {
+                  "designSystem": {
+                    "type": "string"
+                  },
+                  "bootstrapItalia": {
+                    "type": "string"
+                  },
+                  "devKitItalia": {
+                    "type": "string"
+                  },
+                  "designTokensItalia": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "designSystem",
+                  "bootstrapItalia",
+                  "devKitItalia",
+                  "designTokensItalia"
+                ],
+                "additionalProperties": false
+              },
+              "designersUrl": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "dataFetchedAt",
+              "sourceUrls",
+              "warnings",
+              "stability"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "component",
+          "variant",
+          "result",
+          "meta"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "devkit_list_component_props",
+      "title": "List Dev Kit Component Props",
+      "description": "Lists all HTML attributes (props) for a Dev Kit Italia web component (it-*): name, type, description, default value, accepted options. Includes subcomponent props (e.g. it-accordion-item).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string",
+            "description": "Component name or slug (e.g. \"accordion\", \"icon\")"
+          }
+        },
+        "required": [
+          "component"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "component": {
+            "type": "string"
+          },
+          "tagName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "props": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "default": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "name",
+                "type",
+                "description",
+                "default",
+                "options"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "subcomponents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tagName": {
+                  "type": "string"
+                },
+                "props": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/properties/props/items"
+                  }
+                }
+              },
+              "required": [
+                "tagName",
+                "props"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "dataFetchedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceUrls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "stability": {
+                "type": "string",
+                "enum": [
+                  "beta",
+                  "stable"
+                ]
+              },
+              "versions": {
+                "type": "object",
+                "properties": {
+                  "designSystem": {
+                    "type": "string"
+                  },
+                  "bootstrapItalia": {
+                    "type": "string"
+                  },
+                  "devKitItalia": {
+                    "type": "string"
+                  },
+                  "designTokensItalia": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "designSystem",
+                  "bootstrapItalia",
+                  "devKitItalia",
+                  "designTokensItalia"
+                ],
+                "additionalProperties": false
+              },
+              "designersUrl": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "dataFetchedAt",
+              "sourceUrls",
+              "warnings",
+              "stability"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "component",
+          "tagName",
+          "props",
+          "subcomponents",
+          "meta"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "bsi_list_components_by_status",
+      "title": "List Components By Status",
+      "description": "Lists Design System .italia components filtered by implementation status, for Bootstrap Italia or Dev Kit Italia (library param, default bootstrapItalia). Valid values: PRONTO, DA RIVEDERE A11Y, DA RIVEDERE, IN REVIEW, DA COMPLETARE VARIANTI, NON PRESENTE, DA FARE, N/D. uiKitItalia not yet filterable here (Figma-only). Use dsi_list_components for full status overview.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Status to filter (e.g. \"PRONTO\", \"DA FARE\", \"NON PRESENTE\")"
+          },
+          "library": {
+            "type": "string",
+            "enum": [
+              "bootstrapItalia",
+              "devKitItalia"
+            ],
+            "description": "Which library status to filter on. Defaults to \"bootstrapItalia\"."
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "total": {
+            "type": "number"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "slug": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "PRONTO",
+                    "DA RIVEDERE A11Y",
+                    "DA RIVEDERE",
+                    "IN REVIEW",
+                    "DA COMPLETARE VARIANTI",
+                    "NON PRESENTE",
+                    "DA FARE",
+                    "N/D"
+                  ]
+                },
+                "docUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "slug",
+                "status",
+                "docUrl"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "dataFetchedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceUrls": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "stability": {
+                "type": "string",
+                "enum": [
+                  "beta",
+                  "stable"
+                ]
+              },
+              "versions": {
+                "type": "object",
+                "properties": {
+                  "designSystem": {
+                    "type": "string"
+                  },
+                  "bootstrapItalia": {
+                    "type": "string"
+                  },
+                  "devKitItalia": {
+                    "type": "string"
+                  },
+                  "designTokensItalia": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "designSystem",
+                  "bootstrapItalia",
+                  "devKitItalia",
+                  "designTokensItalia"
+                ],
+                "additionalProperties": false
+              },
+              "designersUrl": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "dataFetchedAt",
+              "sourceUrls",
+              "warnings",
+              "stability"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "status",
+          "total",
+          "results",
+          "meta"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "dsi_list_components",
+      "title": "List Components",
+      "description": "Lists all Design System .italia components as a single unified inventory: one row per component with bsi:{status, accessibility} (null if not in Bootstrap Italia) and devkit:{tags, storybookUrl, componentType} (null if not in Dev Kit). A component is one entity with two possible implementations — filter by which field is null to get BSI-only or DevKit-only. Call before fetching markup, tokens or props.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "dsi_search_components",
+      "title": "Search Components",
+      "description": "Search the unified Design System component inventory by name, slug, Italian/English alias or Dev Kit tag. Searches the union of Bootstrap Italia and Dev Kit components — same unified rows as dsi_list_components (bsi:{}|null, devkit:{}|null). Alias examples: fisarmonica->accordion, toast->notifications.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search text (e.g. \"button\", \"accordion\", \"toast\")"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ]
+}
