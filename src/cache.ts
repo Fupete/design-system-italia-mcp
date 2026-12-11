@@ -34,7 +34,8 @@ class Cache {
       const oldest = this.store.keys().next().value
       if (oldest !== undefined) {
         this.store.delete(oldest)
-        console.log(`[cache] LRU eviction: removed "${oldest}" (size limit ${MAX_CACHE_SIZE})`)
+        // stderr, not stdout: in stdio transport stdout carries the JSON-RPC stream
+        console.error(`[cache] LRU eviction: removed "${oldest}" (size limit ${MAX_CACHE_SIZE})`)
       }
     }
 
