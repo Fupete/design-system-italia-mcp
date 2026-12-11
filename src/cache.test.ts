@@ -51,6 +51,28 @@ describe('Cache', () => {
     assert.equal(cache.get('lru:a'), 'A',  'a should still be alive (was promoted)')
   })
 
+  it('never writes to stdout on LRU eviction (stdio transport safety)', () => {
+    cache.invalidateAll()
+    const originalWrite = process.stdout.write.bind(process.stdout)
+    const originalLog = console.log
+    const stdoutChunks: string[] = []
+    process.stdout.write = ((chunk: string | Uint8Array) => {
+      stdoutChunks.push(String(chunk))
+      return true
+    }) as typeof process.stdout.write
+    console.log = (...args: unknown[]) => { stdoutChunks.push(args.join(' ')) }
+    try {
+      for (let i = 0; i < 1001; i++) {
+        cache.set(`stdout:fill:${i}`, i, TTL.snapshot)
+      }
+    } finally {
+      process.stdout.write = originalWrite
+      console.log = originalLog
+    }
+    assert.equal(cache.get('stdout:fill:0'), null, 'first entry should have been evicted')
+    assert.deepEqual(stdoutChunks, [], 'eviction must not write to stdout')
+  })
+
   it('reports correct size', () => {
     cache.invalidateAll()
     assert.equal(cache.size, 0)
