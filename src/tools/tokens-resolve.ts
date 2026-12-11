@@ -22,7 +22,7 @@ export function registerTokensResolve(server: McpServer): void {
         'in project CSS at runtime; $it-/--it- hops (role dti) are central Design Tokens ' +
         'defined upstream, do not suggest overriding them directly; override the --bsi-* ' +
         'variable that consumes them instead.',
-      inputSchema: { variable: z.string().describe('Token name in any form: --bsi-*, --it-*, or $it-*') },
+      inputSchema: z.object({ variable: z.string().describe('Token name in any form: --bsi-*, --it-*, or $it-*') }),
       annotations: { readOnlyHint: true },
       outputSchema: ZTokensResolveOutput,
     },

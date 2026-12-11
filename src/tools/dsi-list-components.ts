@@ -1,4 +1,5 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { z } from 'zod'
 import { buildComponentUnion, buildMeta } from './helpers.js'
 import { BETA_WARNING, BSI_STATUS_URL, DEVKIT_INDEX_URL } from '../constants.js'
 
@@ -17,7 +18,7 @@ export function registerDsiListComponents(server: McpServer): void {
         'and devkit:{tags, storybookUrl, componentType} (null if not in Dev Kit). ' +
         'A component is one entity with two possible implementations — filter by which field is null ' +
         'to get BSI-only or DevKit-only. Call before fetching markup, tokens or props.',
-      inputSchema: {},
+      inputSchema: z.object({}),
       annotations: { readOnlyHint: true },
     },
     async () => {

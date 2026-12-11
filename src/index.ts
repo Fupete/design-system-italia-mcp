@@ -2,6 +2,7 @@
 
 import { timingSafeEqual } from 'node:crypto'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { z } from 'zod'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js'
 import { createServer, IncomingMessage, ServerResponse } from 'node:http'
@@ -55,7 +56,7 @@ function createMcpServer(): McpServer {
     {
       title: 'Ping',
       description: 'Checks connection to the MCP server. Returns status, version, timestamp and source state warnings.',
-      inputSchema: {},
+      inputSchema: z.object({}),
       annotations: { readOnlyHint: true },
     },
     async () => ({

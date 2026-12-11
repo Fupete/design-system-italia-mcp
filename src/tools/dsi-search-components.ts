@@ -17,7 +17,7 @@ export function registerDsiSearchComponents(server: McpServer): void {
         'Italian/English alias or Dev Kit tag. Searches the union of Bootstrap Italia and Dev Kit ' +
         'components — same unified rows as dsi_list_components (bsi:{}|null, devkit:{}|null). ' +
         'Alias examples: fisarmonica->accordion, toast->notifications.',
-      inputSchema: { query: z.string().describe('Search text (e.g. "button", "accordion", "toast")') },
+      inputSchema: z.object({ query: z.string().describe('Search text (e.g. "button", "accordion", "toast")') }),
       annotations: { readOnlyHint: true },
     },
     async ({ query }) => {

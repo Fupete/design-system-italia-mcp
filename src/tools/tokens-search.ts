@@ -20,7 +20,7 @@ export function registerTokensSearch(server: McpServer): void {
         'Examples: \'primary\', \'spacing-m\', \'blue-40\', \'radius\'. ' +
         'Note: substring match only, not semantic — queries like \'primary color\' (a phrase, not a substring ' +
         'present anywhere) return no results.',
-      inputSchema: { query: z.string().describe('Search term (e.g. "spacing", "border-radius", "padding")') },
+      inputSchema: z.object({ query: z.string().describe('Search term (e.g. "spacing", "border-radius", "padding")') }),
       annotations: { readOnlyHint: true },
     },
     async ({ query }) => {

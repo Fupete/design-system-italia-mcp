@@ -22,11 +22,11 @@ export function registerBsiListComponentsByStatus(server: McpServer): void {
         'DA COMPLETARE VARIANTI, NON PRESENTE, DA FARE, N/D. ' +
         'uiKitItalia not yet filterable here (Figma-only). ' +
         'Use dsi_list_components for full status overview.',
-      inputSchema: {
+      inputSchema: z.object({
         status: z.string().describe('Status to filter (e.g. "PRONTO", "DA FARE", "NON PRESENTE")'),
         library: z.enum(['bootstrapItalia', 'devKitItalia']).optional()
           .describe('Which library status to filter on. Defaults to "bootstrapItalia".'),
-      },
+      }),
       annotations: { readOnlyHint: true },
       outputSchema: ZBsiListComponentsByStatusOutput,
     },

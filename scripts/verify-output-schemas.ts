@@ -33,7 +33,7 @@
 //                  see loaders/github.ts). Runs a small sample by default
 //                  instead of full coverage, precisely because of this limit.
 
-import type { ZodTypeAny } from "zod";
+import type { ZodType } from "zod";
 import {
   loadAllStatuses, loadStatus, loadVariants, loadVariantsResolvedSlug,
   loadAllTokens,
@@ -67,7 +67,7 @@ let totalChecked = 0;
 let totalFailed = 0;
 const failuresByTool = new Map<string, string[]>();
 
-function check(schema: ZodTypeAny, data: unknown, tool: string, label: string): void {
+function check(schema: ZodType, data: unknown, tool: string, label: string): void {
   totalChecked++;
   const result = schema.safeParse(data);
   if (!result.success) {

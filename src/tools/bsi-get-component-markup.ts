@@ -18,10 +18,10 @@ export function registerBsiGetComponentMarkup(server: McpServer): void {
       description: 'Returns the HTML markup for one specific variant of a Bootstrap Italia component. ' +
         'If variant is omitted returns the default (first) variant. ' +
         'Use bsi_list_component_variants to discover available names.',
-      inputSchema: {
+      inputSchema: z.object({
         component: z.string().describe('Component name or slug (e.g. "accordion", "card")'),
         variant: z.string().optional().describe('Variant name (e.g. "Base", "Tabella base"). Omit for the default (first) variant.'),
-      },
+      }),
       annotations: { readOnlyHint: true },
       outputSchema: ZBsiGetComponentMarkupOutput,
     },

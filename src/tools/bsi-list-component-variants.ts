@@ -20,9 +20,9 @@ export function registerBsiListComponentVariants(server: McpServer): void {
       title: 'List Component Variants',
       description: 'Lists all available variant names for a Bootstrap Italia component. ' +
         'Returns names only — no markup. Use bsi_get_component_markup to fetch a specific variant.',
-      inputSchema: {
+      inputSchema: z.object({
         component: z.string().describe('Component name or slug (e.g. "accordion", "Accordion")'),
-      },
+      }),
       annotations: { readOnlyHint: true },
       outputSchema: ZBsiListComponentVariantsOutput,
     },

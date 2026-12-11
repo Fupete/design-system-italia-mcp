@@ -22,7 +22,7 @@ export function registerDocsGetComponentGuide(server: McpServer): void {
         '(Bootstrap Italia, Dev Kit Italia) and, when available, the Dev Kit Storybook entry ' +
         '(tags, markup URL). Flags devKitUrlMismatch in warnings when the Dev Kit doc URL in ' +
         'components-status.json diverges from the live Storybook entry.',
-      inputSchema: { component: z.string().describe('Component name or slug (e.g. "accordion", "Alert")') },
+      inputSchema: z.object({ component: z.string().describe('Component name or slug (e.g. "accordion", "Alert")') }),
       annotations: { readOnlyHint: true },
       outputSchema: ZDocsGetComponentGuideOutput,
     },

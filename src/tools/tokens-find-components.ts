@@ -20,7 +20,7 @@ export function registerTokensFindComponents(server: McpServer): void {
         'grouping keys in custom_properties.json (e.g. "navbar", "tab"), not always the same ' +
         'as the canonical component name from dsi_list_components — some BSI groupings aren\'t ' +
         'tracked as standalone components.',
-      inputSchema: { variable: z.string().describe('Token name in any form: --bsi-*, --it-*, or $it-*') },
+      inputSchema: z.object({ variable: z.string().describe('Token name in any form: --bsi-*, --it-*, or $it-*') }),
       annotations: { readOnlyHint: true },
       outputSchema: ZTokensFindComponentsOutput,
     },
