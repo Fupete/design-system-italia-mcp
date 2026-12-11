@@ -253,6 +253,11 @@ silenziosi #26/#27/#35/#36, un bug di sostituzione per substring
 order-dependent in `resolveComposite`) sono stati trovati o verificati
 proprio da questi test, non dalla sola verifica manuale.
 
+Snapshot del catalogo: `tools-list.snapshot.test.ts` avvia il server in stdio
+e confronta `tools/list` con `src/__snapshots__/tools-list.json`. Fallisce a ogni
+cambio di nomi, descrizioni, annotazioni o schemi; se il cambio è voluto,
+rigenerare con `UPDATE_SNAPSHOTS=1 npm test` e rivedere il diff dello snapshot.
+
 ```bash
 npm run typecheck && npm run test
 ```
