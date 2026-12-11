@@ -19,7 +19,7 @@ export function registerGithubGetComponentIssues(server: McpServer): void {
         'across the 4 Design System .italia repositories: bootstrap-italia, ' +
         'design-ui-kit, dev-kit-italia, design-tokens-italia. ' +
         'Also includes known issues already present in components_status.json.',
-      inputSchema: { component: z.string().describe('Component name or slug (e.g. "accordion", "Alert")') },
+      inputSchema: z.object({ component: z.string().describe('Component name or slug (e.g. "accordion", "Alert")') }),
       annotations: { readOnlyHint: true },
       outputSchema: ZGithubGetComponentIssuesOutput,
     },

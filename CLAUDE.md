@@ -612,10 +612,15 @@ Se serve il markup di più varianti, il client fa più chiamate mirate a
 
 ```json
 {
-  "@modelcontextprotocol/sdk": "^1.29.0",
-  "zod": "^3.23.0"
+  "@modelcontextprotocol/sdk": "^1.32.2",
+  "zod": "^4.6.7"
 }
 ```
+
+Zod 4: `inputSchema` va passato come `z.object({...})`, non come raw shape.
+Restando su SDK v1, la conversione JSON Schema mette tutto inline (nessun
+`$ref`) e non emette `additionalProperties: false` sugli input; a runtime le
+chiavi sconosciute vengono scartate, non rifiutate (come con Zod 3).
 
 `js-yaml` è in devDependencies — usato solo dagli script snapshot CI, non a runtime.
 `playwright` è in devDependencies — usato solo da `snapshot-devkit.ts` in CI.

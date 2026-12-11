@@ -18,9 +18,9 @@ export function registerDevkitListComponentVariants(server: McpServer): void {
       title: 'List Dev Kit Component Variants',
       description: 'Lists all available variant names for a Dev Kit Italia web component. ' +
         'Returns names only. Use devkit_get_component_markup to fetch a specific variant.',
-      inputSchema: {
+      inputSchema: z.object({
         component: z.string().describe('Component name or slug (e.g. "accordion", "icon")'),
-      },
+      }),
       annotations: { readOnlyHint: true },
       outputSchema: ZDevkitListComponentVariantsOutput,
     },

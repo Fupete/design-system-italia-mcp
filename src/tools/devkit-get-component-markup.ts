@@ -19,10 +19,10 @@ export function registerDevkitGetComponentMarkup(server: McpServer): void {
       description: 'Returns the HTML markup for one specific variant of a Dev Kit Italia web component. ' +
         'Markup extracted from Storybook via CI snapshot. ' +
         'If variant is omitted returns the default (first) variant.',
-      inputSchema: {
+      inputSchema: z.object({
         component: z.string().describe('Component name or slug (e.g. "accordion", "icon")'),
         variant: z.string().optional().describe('Variant name. Omit for the default (first) variant.'),
-      },
+      }),
       annotations: { readOnlyHint: true },
       outputSchema: ZDevkitGetComponentMarkupOutput,
     },

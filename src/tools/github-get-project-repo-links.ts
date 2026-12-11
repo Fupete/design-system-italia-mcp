@@ -1,4 +1,5 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { z } from 'zod'
 import { formatTimestamp } from '../utils.js'
 import { getProjectBoardStatus } from '../loaders/github.js'
 import { buildMeta } from './helpers.js'
@@ -16,7 +17,7 @@ export function registerGithubGetProjectRepoLinks(server: McpServer): void {
       description: 'Returns links to open issues for each Design System .italia repository. ' +
         'Does not include live GitHub Projects v2 board card data (not integrated). ' +
         'Use github_get_component_issues for component-specific issues.',
-      inputSchema: {},
+      inputSchema: z.object({}),
       outputSchema: ZGithubGetProjectRepoLinksOutput,
       annotations: { readOnlyHint: true },
     },

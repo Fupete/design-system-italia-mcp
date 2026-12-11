@@ -19,9 +19,9 @@ export function registerDevkitListComponentProps(server: McpServer): void {
       description: 'Lists all HTML attributes (props) for a Dev Kit Italia web component (it-*): ' +
         'name, type, description, default value, accepted options. ' +
         'Includes subcomponent props (e.g. it-accordion-item).',
-      inputSchema: {
+      inputSchema: z.object({
         component: z.string().describe('Component name or slug (e.g. "accordion", "icon")'),
-      },
+      }),
       annotations: { readOnlyHint: true },
       outputSchema: ZDevkitListComponentPropsOutput,
     },

@@ -22,7 +22,7 @@ export function registerTokensListComponentVars(server: McpServer): void {
         'at runtime; the central Design Tokens they resolve through (--it-/$it-, visible in ' +
         'resolvedVia) are not meant to be overridden per-project, override the --bsi- ' +
         'variable itself instead.',
-      inputSchema: { component: z.string().describe('Component name or slug (e.g. "accordion", "Alert")') },
+      inputSchema: z.object({ component: z.string().describe('Component name or slug (e.g. "accordion", "Alert")') }),
       annotations: { readOnlyHint: true },
       outputSchema: ZTokensListComponentVarsOutput,
     },
