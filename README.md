@@ -240,6 +240,7 @@ La sorgente 10 (GitHub Issues) è l'unica fetchata live a runtime (cache 15 min)
 - Node.js + TypeScript
 - [@modelcontextprotocol/server](https://github.com/modelcontextprotocol/typescript-sdk)
 - Streamable HTTP transport / stdio transport (via `TRANSPORT=stdio`)
+- MCP 2026-07-28, compatibile con i client delle revisioni 2025 / compatible with 2025-era clients
 - Docker (self-hosting — locale o VPS)
 - Playwright (CI only — snapshot Dev Kit Storybook markup)
 

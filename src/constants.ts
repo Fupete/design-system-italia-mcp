@@ -24,6 +24,32 @@ export const BETA_WARNING =
   'BSI 3.x and DevKit are in beta. ' +
   'There may be a few breaking changes before stable release.'
 
+// ─── Server instructions ─────────────────────────────────────────────────────
+// Sent to clients at connection time (initialize and server/discover). Clients
+// with tool search use this text to decide when to look for Filo's tools, and
+// some cut it at a fixed length: keep the essentials first. The description, the
+// data rules and the disclaimer follow the README: change them together.
+
+export const SERVER_INSTRUCTIONS =
+  'Filo is an unofficial MCP server providing AI assistants with structured access to Italy\'s Design System resources (Design System .italia): ' +
+  'Bootstrap Italia (BSI) components and HTML markup, Dev Kit Italia web components (it-*) and props, CSS tokens with resolved values, ' +
+  'per-component usage guidelines, accessibility status and related GitHub issues. ' +
+  'Use these tools whenever a task involves building, reviewing or choosing UI for Italian public administration websites and services, ' +
+  'or mentions Bootstrap Italia, Dev Kit Italia, Designers Italia, --bsi-* or --it-* variables, or it-* elements. ' +
+  'Look things up here instead of relying on memory: names, markup and tokens change between versions.\n\n' +
+  'Where to start:\n' +
+  '- Find a component: dsi_search_components (Italian or English names) or dsi_list_components.\n' +
+  '- Bootstrap Italia HTML: bsi_list_component_variants, then bsi_get_component_markup.\n' +
+  '- Web components: devkit_list_component_variants, devkit_get_component_markup, devkit_list_component_props.\n' +
+  '- CSS variables and design tokens: tokens_search, tokens_resolve, tokens_list_component_vars, tokens_find_components.\n' +
+  '- When and how to use a component, accessibility: docs_get_component_guide.\n' +
+  '- Library status and open issues: bsi_list_components_by_status, github_get_component_issues.\n\n' +
+  'Bootstrap Italia markup and Dev Kit Italia web components are two separate implementations: do not mix their attributes. ' +
+  'If information is not present in the responses, say so explicitly: never invent names or values. ' +
+  'When composing elements, clearly indicate what comes from Filo and what is your own inference. ' +
+  'Include the source versions and official documentation URL returned by the tools.\n\n' +
+  'Unofficial & experimental personal project: data is provided as-is and may be outdated or incomplete.'
+
 // ─── Bootstrap Italia — sources #1 #2 #3 #4 ─────────────────────────────────
 
 /** Active branch with structured token APIs — not present in 2.x */

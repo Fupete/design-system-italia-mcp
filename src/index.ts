@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 
 import { timingSafeEqual } from 'node:crypto'
-import { McpServer } from '@modelcontextprotocol/server'
-import { StdioServerTransport } from '@modelcontextprotocol/server/stdio'
-import { NodeStreamableHTTPServerTransport } from '@modelcontextprotocol/node'
+import { McpServer, createMcpHandler } from '@modelcontextprotocol/server'
+import { serveStdio } from '@modelcontextprotocol/server/stdio'
+import { localhostOriginValidation, toNodeHandler } from '@modelcontextprotocol/node'
 import { z } from 'zod'
 import { createServer, IncomingMessage, ServerResponse } from 'node:http'
 import { createRequire } from 'node:module'
@@ -27,7 +27,7 @@ import { registerDevkitListComponentProps } from './tools/devkit-list-component-
 import { registerBsiListComponentsByStatus } from './tools/bsi-list-components-by-status.js'
 import { cache } from './cache.js'
 import { getHealth } from './health.js'
-import { BETA_WARNING } from './constants.js'
+import { BETA_WARNING, SERVER_INSTRUCTIONS } from './constants.js'
 
 // ─── Config ───────────────────────────────────────────────────────────────────
 
@@ -41,14 +41,28 @@ const START_TIME = Date.now()
 
 // ─── MCP Server factory ───────────────────────────────────────────────────────
 //
-// A new instance per HTTP request — McpServer cannot be connected
-// to more than one transport at a time.
+// Called by the serving entries below: once per HTTP request, once per stdio
+// connection. The same factory serves both protocol eras (2025 and 2026-07-28).
+
+// The catalogue only changes with a new release of this package.
+const CATALOGUE_CACHE = { ttlMs: 60 * 60 * 1000, cacheScope: 'public' } as const
 
 function createMcpServer(): McpServer {
-  const s = new McpServer({
-    name: 'design-system-italia-mcp',
-    version: VERSION,
-  })
+  const s = new McpServer(
+    {
+      name: 'design-system-italia-mcp',
+      version: VERSION,
+    },
+    {
+      instructions: SERVER_INSTRUCTIONS,
+      // Tools are fixed at startup: no list_changed notification is ever sent.
+      capabilities: { tools: { listChanged: false } },
+      cacheHints: {
+        'server/discover': CATALOGUE_CACHE,
+        'tools/list': CATALOGUE_CACHE,
+      },
+    }
+  )
 
   // ping — first tool executed by any client, includes beta warning
   s.registerTool(
@@ -126,25 +140,18 @@ function createMcpServer(): McpServer {
 
 // ─── HTTP Server ──────────────────────────────────────────────────────────────
 
+// Browsers always send Origin on POST, MCP clients do not: rejecting foreign
+// origins stops web pages (DNS rebinding included) from calling /mcp. Host is
+// not checked, because self-hosted instances can live behind any hostname.
+const validateOrigin = localhostOriginValidation()
+
+const logMcpError = (err: Error) => console.error('MCP handler error:', err.message)
+const mcpHandler = createMcpHandler(createMcpServer, { onerror: logMcpError })
+const handleMcp = toNodeHandler(mcpHandler, { onerror: logMcpError })
+
 const httpServer = createServer(async (req: IncomingMessage, res: ServerResponse) => {
   try {
     const url = new URL(req.url ?? '/', `http://localhost:${PORT}`)
-
-    // CORS — no legitimate browser-JS use case for any endpoint here today.
-    // Documented usage (minisite: npx/stdio, VS Code mcp.json/stdio, HTTP
-    // remote client config) is always a native/desktop MCP client talking
-    // HTTP server-to-server, never a webpage's JS calling this URL directly
-    // — CORS doesn't apply to that traffic regardless of this header.
-    res.setHeader('Access-Control-Allow-Origin', 'null')
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept, Authorization')
-
-
-    if (req.method === 'OPTIONS') {
-      res.writeHead(204)
-      res.end()
-      return
-    }
 
     // Health check
     if (url.pathname === '/health') {
@@ -200,12 +207,8 @@ const httpServer = createServer(async (req: IncomingMessage, res: ServerResponse
 
     // MCP endpoint
     if (url.pathname === '/mcp') {
-      const transport = new NodeStreamableHTTPServerTransport({
-        sessionIdGenerator: undefined,
-      })
-      const s = createMcpServer()
-      await s.connect(transport)
-      await transport.handleRequest(req, res)
+      if (!validateOrigin(req, res)) return
+      await handleMcp(req, res)
       return
     }
 
@@ -226,9 +229,7 @@ const httpServer = createServer(async (req: IncomingMessage, res: ServerResponse
 const TRANSPORT = process.env.TRANSPORT ?? 'http'
 
 if (TRANSPORT === 'stdio') {
-  const s = createMcpServer()
-  const transport = new StdioServerTransport()
-  s.connect(transport).catch(console.error)
+  serveStdio(createMcpServer, { onerror: logMcpError })
 } else {
   httpServer.listen(PORT, () => {
     console.log(`✅ design-system-italia-mcp v${VERSION}`)
@@ -239,10 +240,10 @@ if (TRANSPORT === 'stdio') {
     console.log(`   ⚠️  Token layer beta: BSI 3.x and Dev Kit Italia in beta`)
   })
 
-  process.on('SIGTERM', () => {
+  const shutdown = () => {
     httpServer.close(() => process.exit(0))
-  })
-  process.on('SIGINT', () => {
-    httpServer.close(() => process.exit(0))
-  })
+    void mcpHandler.close()
+  }
+  process.on('SIGTERM', shutdown)
+  process.on('SIGINT', shutdown)
 }

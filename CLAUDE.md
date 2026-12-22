@@ -409,15 +409,16 @@ Authorization: Bearer <CACHE_INVALIDATION_TOKEN>
 Body: { "source": "all" | "bsi" | "designers" | "tokens" | "devkit" | "github" | "meta" }
 ```
 
-**CORS**: `Access-Control-Allow-Origin: null` su tutti gli endpoint HTTP
-(incluso `/mcp`/`/health`, non solo `/cache/invalidate`). Nessun caso d'uso
-browser-JS legittimo oggi — i client documentati (`npx`/stdio, VS Code
-`mcp.json`/stdio, config client HTTP nativo) parlano sempre HTTP
-server-to-server, mai fetch() da una pagina web, quindi CORS non li tocca
-in nessun caso. Se un giorno serve supportare un client MCP browser-based
-reale, allargare allora — non prima, e insieme a una valutazione auth
-per quel caso specifico (un client cross-origin senza auth ha un profilo
-di rischio diverso da uno server-to-server).
+**CORS e Origin**: nessun endpoint HTTP invia header CORS e non c'è gestione
+del preflight. Nessun caso d'uso browser-JS legittimo oggi — i client
+documentati (`npx`/stdio, VS Code `mcp.json`/stdio, config client HTTP nativo)
+parlano sempre HTTP server-to-server. Non usare `Access-Control-Allow-Origin: null`:
+autorizza le pagine con origine opaca (iframe sandboxed). Davanti a `/mcp` c'è
+`localhostOriginValidation()`: una richiesta con `Origin` non localhost riceve
+403, quella senza `Origin` (client nativi) passa. `Host` non viene controllato,
+perché un'istanza self-hosted può stare dietro qualsiasi hostname. Se un giorno
+serve un client MCP browser-based reale, allargare allora — non prima, e insieme
+a una valutazione auth per quel caso specifico.
 
 ---
 
@@ -514,9 +515,22 @@ Designers Italia licenziati CC-BY-SA 4.0. Aggiungere warning nella risposta.
 
 ## Transport
 
-- **Remoto (default)**: HTTP con Streamable HTTP transport
-- **Locale (self-hosting)**: StdioServerTransport
+- **Remoto (default)**: HTTP con `createMcpHandler` + `toNodeHandler`
+- **Locale (self-hosting)**: `serveStdio`
   Selezionabile via env: `TRANSPORT=stdio` (default: `http`)
+
+Le due entry usano la stessa factory `createMcpServer()` e servono sia i client
+2025 (`initialize`) sia la spec 2026-07-28 (`server/discover`, senza sessione).
+Su HTTP ogni richiesta è indipendente: GET e DELETE su `/mcp` rispondono 405.
+
+**Instructions**: `SERVER_INSTRUCTIONS` in `constants.ts`, inviate a ogni
+connessione. I client con tool search le usano per decidere quando cercare i
+tool: essenziale in testa, sotto i 4.096 caratteri. Aggiornarle quando si
+aggiunge, rinomina o rimuove un tool. È testo editoriale di Filo, non dato upstream.
+
+**Cache hint** (solo 2026-07-28): `tools/list` e `server/discover` dichiarano
+`ttlMs` 1h e `cacheScope: public`, perché il catalogo cambia solo con una release.
+Per lo stesso motivo `tools.listChanged` è `false`.
 
 ---
 
@@ -623,12 +637,11 @@ La conversione JSON Schema mette tutto inline (nessun `$ref`), dichiara il
 dialetto 2020-12 e non emette `additionalProperties: false` sugli input; a
 runtime le chiavi sconosciute vengono scartate, non rifiutate.
 
-SDK MCP v2: `McpServer` da `@modelcontextprotocol/server`,
-`StdioServerTransport` da `@modelcontextprotocol/server/stdio`,
-`NodeStreamableHTTPServerTransport` da `@modelcontextprotocol/node`.
-Con `server.connect(transport)` il server parla solo le revisioni fino alla
-2025-11-25; per servire anche la 2026-07-28 servono `serveStdio` e
-`createMcpHandler`. Un tool inesistente risponde con un errore JSON-RPC
+SDK MCP v2: `McpServer` e `createMcpHandler` da `@modelcontextprotocol/server`,
+`serveStdio` da `@modelcontextprotocol/server/stdio`, `toNodeHandler` e
+`localhostOriginValidation` da `@modelcontextprotocol/node`. Non tornare a
+`server.connect(transport)`: così il server parla solo le revisioni fino alla
+2025-11-25. Un tool inesistente risponde con un errore JSON-RPC
 `-32602`, non con un risultato `isError: true`; gli argomenti non validi
 restano un risultato `isError: true`.
 
