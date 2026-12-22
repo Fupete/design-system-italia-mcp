@@ -1,4 +1,4 @@
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 import { findComponentsByToken } from '../loaders/tokens.js'
 import { loadDsMeta } from '../loaders/meta.js'

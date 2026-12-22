@@ -1,4 +1,4 @@
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 import { buildComponentUnion, buildMeta } from './helpers.js'
 import { BETA_WARNING, BSI_STATUS_URL, DEVKIT_INDEX_URL } from '../constants.js'

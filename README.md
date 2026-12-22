@@ -238,7 +238,7 @@ La sorgente 10 (GitHub Issues) è l'unica fetchata live a runtime (cache 15 min)
 ## Stack tecnico / Tech stack
 
 - Node.js + TypeScript
-- [@modelcontextprotocol/sdk](https://github.com/modelcontextprotocol/typescript-sdk)
+- [@modelcontextprotocol/server](https://github.com/modelcontextprotocol/typescript-sdk)
 - Streamable HTTP transport / stdio transport (via `TRANSPORT=stdio`)
 - Docker (self-hosting — locale o VPS)
 - Playwright (CI only — snapshot Dev Kit Storybook markup)

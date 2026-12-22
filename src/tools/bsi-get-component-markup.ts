@@ -1,4 +1,4 @@
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 import { ZBsiGetComponentMarkupOutput } from '../schemas.js'
 import { loadStatus, loadVariants, loadVariantsResolvedSlug } from '../loaders/bsi.js'

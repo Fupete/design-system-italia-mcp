@@ -612,15 +612,25 @@ Se serve il markup di più varianti, il client fa più chiamate mirate a
 
 ```json
 {
-  "@modelcontextprotocol/sdk": "^1.32.2",
+  "@modelcontextprotocol/node": "^2.1.3",
+  "@modelcontextprotocol/server": "^2.6.0",
   "zod": "^4.6.7"
 }
 ```
 
 Zod 4: `inputSchema` va passato come `z.object({...})`, non come raw shape.
-Restando su SDK v1, la conversione JSON Schema mette tutto inline (nessun
-`$ref`) e non emette `additionalProperties: false` sugli input; a runtime le
-chiavi sconosciute vengono scartate, non rifiutate (come con Zod 3).
+La conversione JSON Schema mette tutto inline (nessun `$ref`), dichiara il
+dialetto 2020-12 e non emette `additionalProperties: false` sugli input; a
+runtime le chiavi sconosciute vengono scartate, non rifiutate.
+
+SDK MCP v2: `McpServer` da `@modelcontextprotocol/server`,
+`StdioServerTransport` da `@modelcontextprotocol/server/stdio`,
+`NodeStreamableHTTPServerTransport` da `@modelcontextprotocol/node`.
+Con `server.connect(transport)` il server parla solo le revisioni fino alla
+2025-11-25; per servire anche la 2026-07-28 servono `serveStdio` e
+`createMcpHandler`. Un tool inesistente risponde con un errore JSON-RPC
+`-32602`, non con un risultato `isError: true`; gli argomenti non validi
+restano un risultato `isError: true`.
 
 `js-yaml` è in devDependencies — usato solo dagli script snapshot CI, non a runtime.
 `playwright` è in devDependencies — usato solo da `snapshot-devkit.ts` in CI.
