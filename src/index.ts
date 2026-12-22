@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 
 import { timingSafeEqual } from 'node:crypto'
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { McpServer } from '@modelcontextprotocol/server'
+import { StdioServerTransport } from '@modelcontextprotocol/server/stdio'
+import { NodeStreamableHTTPServerTransport } from '@modelcontextprotocol/node'
 import { z } from 'zod'
-import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
-import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js'
 import { createServer, IncomingMessage, ServerResponse } from 'node:http'
 import { createRequire } from 'node:module'
 
@@ -200,7 +200,7 @@ const httpServer = createServer(async (req: IncomingMessage, res: ServerResponse
 
     // MCP endpoint
     if (url.pathname === '/mcp') {
-      const transport = new StreamableHTTPServerTransport({
+      const transport = new NodeStreamableHTTPServerTransport({
         sessionIdGenerator: undefined,
       })
       const s = createMcpServer()

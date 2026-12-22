@@ -1,4 +1,4 @@
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 import { ZTokensListComponentVarsOutput } from '../schemas.js'
 import { loadStatus, loadTokens } from '../loaders/bsi.js'

@@ -1,4 +1,4 @@
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 import { formatTimestamp } from '../utils.js'
 import { getProjectBoardStatus } from '../loaders/github.js'

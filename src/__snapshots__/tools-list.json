@@ -5,15 +5,12 @@
       "title": "Ping",
       "description": "Checks connection to the MCP server. Returns status, version, timestamp and source state warnings.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {}
       },
       "annotations": {
         "readOnlyHint": true
-      },
-      "execution": {
-        "taskSupport": "forbidden"
       }
     },
     {
@@ -21,8 +18,8 @@
       "title": "List Component Tokens",
       "description": "Lists the CSS custom properties (--bsi-) you can override in your own CSS to customize a Bootstrap Italia component, each with a semantic description, resolution chain (resolvedVia), and concrete resolved value (e.g. var(--bsi-spacing-m) → 24px). These --bsi- variables are always safe to override at runtime; the central Design Tokens they resolve through (--it-/$it-, visible in resolvedVia) are not meant to be overridden per-project, override the --bsi- variable itself instead.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "component": {
             "type": "string",
@@ -36,11 +33,8 @@
       "annotations": {
         "readOnlyHint": true
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "component": {
@@ -388,8 +382,8 @@
       "title": "List Global Tokens",
       "description": "Lists the global design tokens of the Design System that Bootstrap Italia actually uses. Each entry pairs the central Design Token (--it-*/$it-*, not overridable per-project) with the corresponding global --bsi-* CSS custom property (project-overridable), plus its resolved value. Without arguments returns all global tokens; pass match to filter (e.g. \"spacing\", \"color\"). Only tokens bridged into BSI are listed. For per-component variables use tokens_list_component_vars.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "match": {
             "description": "Substring filter on token/variable name (e.g. \"spacing\", \"blue\"). Not a semantic category — matches literal text in the name only. Omit to list all.",
@@ -399,9 +393,6 @@
       },
       "annotations": {
         "readOnlyHint": true
-      },
-      "execution": {
-        "taskSupport": "forbidden"
       }
     },
     {
@@ -409,8 +400,8 @@
       "title": "Resolve Token",
       "description": "Resolves any --bsi-, --it-, or $it- variable to its concrete value, following the full chain to a literal (e.g. --bsi-accordion-body-padding-x → --bsi-spacing-m → $it-spacing-m → $it-spacing-6x → 24px). Each hop in resolvedVia carries role and overridable: --bsi- hops (role bsi-component/bsi-global) are safe to override in project CSS at runtime; $it-/--it- hops (role dti) are central Design Tokens defined upstream, do not suggest overriding them directly; override the --bsi-* variable that consumes them instead.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "variable": {
             "type": "string",
@@ -424,11 +415,8 @@
       "annotations": {
         "readOnlyHint": true
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "input": {
@@ -649,8 +637,8 @@
       "title": "Find Components By Token",
       "description": "Returns the Bootstrap Italia components impacted by a given design variable, including indirect impact via the resolution chain. Accepts --bsi-* (direct usage) or --it-*/$it-* (impact traced through the chain). Useful for theming: identifies what changes if you override a variable. Note: component reflects BSI's own internal grouping keys in custom_properties.json (e.g. \"navbar\", \"tab\"), not always the same as the canonical component name from dsi_list_components — some BSI groupings aren't tracked as standalone components.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "variable": {
             "type": "string",
@@ -664,11 +652,8 @@
       "annotations": {
         "readOnlyHint": true
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "query": {
@@ -890,8 +875,8 @@
       "title": "Search Tokens",
       "description": "Search for a Design Tokens Italia or BSI token by substring match. Searches all BSI CSS custom properties (--bsi-*) and global Design Tokens Italia tokens (--it-*), matching against variable name, description text, and value (raw for BSI, resolved for DTI). Examples: 'primary', 'spacing-m', 'blue-40', 'radius'. Note: substring match only, not semantic — queries like 'primary color' (a phrase, not a substring present anywhere) return no results.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "query": {
             "type": "string",
@@ -904,9 +889,6 @@
       },
       "annotations": {
         "readOnlyHint": true
-      },
-      "execution": {
-        "taskSupport": "forbidden"
       }
     },
     {
@@ -914,8 +896,8 @@
       "title": "Get Component Guide",
       "description": "Returns usage guidelines for a component from Designers Italia website: when to use it (whenToUse, includes recommended alternatives where Designers Italia lists them), how to use it (howToUse), accessibility notes, library status (Bootstrap Italia, Dev Kit Italia) and, when available, the Dev Kit Storybook entry (tags, markup URL). Flags devKitUrlMismatch in warnings when the Dev Kit doc URL in components-status.json diverges from the live Storybook entry.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "component": {
             "type": "string",
@@ -929,11 +911,8 @@
       "annotations": {
         "readOnlyHint": true
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "name": {
@@ -1279,8 +1258,8 @@
       "title": "Get Component Issues",
       "description": "Returns open GitHub issues for a component across the 4 Design System .italia repositories: bootstrap-italia, design-ui-kit, dev-kit-italia, design-tokens-italia. Also includes known issues already present in components_status.json.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "component": {
             "type": "string",
@@ -1294,11 +1273,8 @@
       "annotations": {
         "readOnlyHint": true
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "component": {
@@ -1477,18 +1453,15 @@
       "title": "Get Project Repo Links",
       "description": "Returns links to open issues for each Design System .italia repository. Does not include live GitHub Projects v2 board card data (not integrated). Use github_get_component_issues for component-specific issues.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {}
       },
       "annotations": {
         "readOnlyHint": true
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "board": {
@@ -1617,8 +1590,8 @@
       "title": "List Component Variants",
       "description": "Lists all available variant names for a Bootstrap Italia component. Returns names only — no markup. Use bsi_get_component_markup to fetch a specific variant.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "component": {
             "type": "string",
@@ -1632,11 +1605,8 @@
       "annotations": {
         "readOnlyHint": true
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "component": {
@@ -1730,8 +1700,8 @@
       "title": "Get Component Markup",
       "description": "Returns the HTML markup for one specific variant of a Bootstrap Italia component. If variant is omitted returns the default (first) variant. Use bsi_list_component_variants to discover available names.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "component": {
             "type": "string",
@@ -1749,11 +1719,8 @@
       "annotations": {
         "readOnlyHint": true
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "component": {
@@ -1867,8 +1834,8 @@
       "title": "List Dev Kit Component Variants",
       "description": "Lists all available variant names for a Dev Kit Italia web component. Returns names only. Use devkit_get_component_markup to fetch a specific variant.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "component": {
             "type": "string",
@@ -1882,11 +1849,8 @@
       "annotations": {
         "readOnlyHint": true
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "component": {
@@ -1980,8 +1944,8 @@
       "title": "Get Dev Kit Component Markup",
       "description": "Returns the HTML markup for one specific variant of a Dev Kit Italia web component. Markup extracted from Storybook via CI snapshot. If variant is omitted returns the default (first) variant.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "component": {
             "type": "string",
@@ -1999,11 +1963,8 @@
       "annotations": {
         "readOnlyHint": true
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "component": {
@@ -2117,8 +2078,8 @@
       "title": "List Dev Kit Component Props",
       "description": "Lists all HTML attributes (props) for a Dev Kit Italia web component (it-*): name, type, description, default value, accepted options. Includes subcomponent props (e.g. it-accordion-item).",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "component": {
             "type": "string",
@@ -2132,11 +2093,8 @@
       "annotations": {
         "readOnlyHint": true
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "component": {
@@ -2324,8 +2282,8 @@
       "title": "List Components By Status",
       "description": "Lists Design System .italia components filtered by implementation status, for Bootstrap Italia or Dev Kit Italia (library param, default bootstrapItalia). Valid values: PRONTO, DA RIVEDERE A11Y, DA RIVEDERE, IN REVIEW, DA COMPLETARE VARIANTI, NON PRESENTE, DA FARE, N/D. uiKitItalia not yet filterable here (Figma-only). Use dsi_list_components for full status overview.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "status": {
             "type": "string",
@@ -2347,11 +2305,8 @@
       "annotations": {
         "readOnlyHint": true
       },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "outputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "properties": {
           "status": {
@@ -2479,15 +2434,12 @@
       "title": "List Components",
       "description": "Lists all Design System .italia components as a single unified inventory: one row per component with bsi:{status, accessibility} (null if not in Bootstrap Italia) and devkit:{tags, storybookUrl, componentType} (null if not in Dev Kit). A component is one entity with two possible implementations — filter by which field is null to get BSI-only or DevKit-only. Call before fetching markup, tokens or props.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {}
       },
       "annotations": {
         "readOnlyHint": true
-      },
-      "execution": {
-        "taskSupport": "forbidden"
       }
     },
     {
@@ -2495,8 +2447,8 @@
       "title": "Search Components",
       "description": "Search the unified Design System component inventory by name, slug, Italian/English alias or Dev Kit tag. Searches the union of Bootstrap Italia and Dev Kit components — same unified rows as dsi_list_components (bsi:{}|null, devkit:{}|null). Alias examples: fisarmonica->accordion, toast->notifications.",
       "inputSchema": {
-        "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "query": {
             "type": "string",
@@ -2509,9 +2461,6 @@
       },
       "annotations": {
         "readOnlyHint": true
-      },
-      "execution": {
-        "taskSupport": "forbidden"
       }
     }
   ]
