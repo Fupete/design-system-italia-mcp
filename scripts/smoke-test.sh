@@ -22,7 +22,8 @@ run() {
     echo "### $label"
     echo "\$ $*"
   } >> "$OUT"
-  TRANSPORT=stdio npx @modelcontextprotocol/inspector --cli npx tsx --env-file=.env src/index.ts "$@" >> "$OUT" 2>&1
+  # -e: Inspector 2.x does not forward its own environment to the server
+  npx @modelcontextprotocol/inspector --cli -e TRANSPORT=stdio npx tsx --env-file=.env src/index.ts "$@" >> "$OUT" 2>&1
   echo "" >> "$OUT"
 }
 
