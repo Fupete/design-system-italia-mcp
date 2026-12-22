@@ -27,11 +27,13 @@ export const BETA_WARNING =
 // ─── Server instructions ─────────────────────────────────────────────────────
 // Sent to clients at connection time (initialize and server/discover). Clients
 // with tool search use this text to decide when to look for Filo's tools, and
-// some cut it at a fixed length: keep the essentials first.
+// some cut it at a fixed length: keep the essentials first. The description, the
+// data rules and the disclaimer follow the README: change them together.
 
 export const SERVER_INSTRUCTIONS =
-  'Filo gives verified data on the Italian public sector design system (Design System .italia): ' +
-  'Bootstrap Italia (BSI), Dev Kit Italia web components (it-*), Design Tokens Italia and the Designers Italia guidelines. ' +
+  'Filo is an unofficial MCP server providing AI assistants with structured access to Italy\'s Design System resources (Design System .italia): ' +
+  'Bootstrap Italia (BSI) components and HTML markup, Dev Kit Italia web components (it-*) and props, CSS tokens with resolved values, ' +
+  'per-component usage guidelines, accessibility status and related GitHub issues. ' +
   'Use these tools whenever a task involves building, reviewing or choosing UI for Italian public administration websites and services, ' +
   'or mentions Bootstrap Italia, Dev Kit Italia, Designers Italia, --bsi-* or --it-* variables, or it-* elements. ' +
   'Look things up here instead of relying on memory: names, markup and tokens change between versions.\n\n' +
@@ -43,8 +45,10 @@ export const SERVER_INSTRUCTIONS =
   '- When and how to use a component, accessibility: docs_get_component_guide.\n' +
   '- Library status and open issues: bsi_list_components_by_status, github_get_component_issues.\n\n' +
   'Bootstrap Italia markup and Dev Kit Italia web components are two separate implementations: do not mix their attributes. ' +
-  'If a component or token is not found, say so instead of guessing a similar name. ' +
-  'Responses carry versions and source URLs in meta: cite them.'
+  'If information is not present in the responses, say so explicitly: never invent names or values. ' +
+  'When composing elements, clearly indicate what comes from Filo and what is your own inference. ' +
+  'Include the source versions and official documentation URL returned by the tools.\n\n' +
+  'Unofficial & experimental personal project: data is provided as-is and may be outdated or incomplete.'
 
 // ─── Bootstrap Italia — sources #1 #2 #3 #4 ─────────────────────────────────
 
